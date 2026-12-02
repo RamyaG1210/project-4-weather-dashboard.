@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A live weather dashboard built by Ramya G using the Open-Meteo API.">
+  <title>SkyCast — Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-mark">✳</span> skycast<span class="brand-dot">.</span></a>
+    <div class="live-label"><span class="live-dot"></span> LIVE WEATHER</div>
+  </header>
+
+  <main class="dashboard">
+    <section class="welcome">
+      <p class="eyebrow">YOUR PERSONAL WEATHER SPACE</p>
+      <h1>Forecasts made <span>beautiful.</span></h1>
+      <p class="subheading">A little clarity for wherever you're headed.</p>
+    </section>
+
+    <form id="search-form" class="search-form" novalidate>
+      <label class="sr-only" for="city-input">Search for a city</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="city-input" name="city" type="search" placeholder="Search a city — e.g. Chennai" autocomplete="off" maxlength="80">
+      <button id="search-button" type="submit"><span>Search</span><span aria-hidden="true">↗</span></button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite">Search for a city to see its live weather.</p>
+
+    <section id="weather-content" class="weather-content" hidden aria-label="Weather results">
+      <div class="current-card">
+        <div class="current-main">
+          <div class="location-line">
+            <span class="location-pin" aria-hidden="true">⌖</span>
+            <div>
+              <p class="mini-label">CURRENT LOCATION</p>
+              <h2 id="city-name">—</h2>
+              <p id="local-date" class="local-date">—</p>
+            </div>
+          </div>
+          <div class="temperature-row">
+            <span id="current-icon" class="weather-icon" aria-hidden="true">☀️</span>
+            <div class="temperature-wrap">
+              <p id="temperature" class="temperature">--°</p>
+              <p id="condition" class="condition">—</p>
+            </div>
+          </div>
+          <p id="feels-like" class="feels-like">Feels like —</p>
+        </div>
+        <div class="current-details">
+          <div class="detail-tile">
+            <span class="detail-symbol">↗</span>
+            <div><p class="mini-label">WIND SPEED</p><strong id="wind-speed">—</strong><small>km/h</small></div>
+          </div>
+          <div class="detail-tile">
+            <span class="detail-symbol">◌</span>
+            <div><p class="mini-label">HUMIDITY</p><strong id="humidity">—</strong><small>%</small></div>
+          </div>
+          <div class="detail-tile">
+            <span class="detail-symbol">⌁</span>
+            <div><p class="mini-label">TODAY'S HIGH</p><strong id="today-high">—</strong><small>°C</small></div>
+          </div>
+          <div class="detail-tile">
+            <span class="detail-symbol">⌄</span>
+            <div><p class="mini-label">TODAY'S LOW</p><strong id="today-low">—</strong><small>°C</small></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">PLAN AHEAD</p><h2 id="forecast-heading">5-day forecast</h2></div>
+          <span class="forecast-tag">NEXT FIVE DAYS</span>
+        </div>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+    </section>
+
+    <footer>
+      <span>Designed & built by <strong>Ramya G</strong></span>
+      <span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span>
+    </footer>
+  </main>
+</body>
+</html>
